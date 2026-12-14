@@ -1,5 +1,4 @@
-# Hugo build output
-public/
+# Hugo build output: public/ IS committed (deployed straight from that folder)
 resources/
 .hugo_build.lock
 
@@ -11,6 +10,7 @@ node_modules/
 /package-lock.json
 static/admin/
 static/uploads/
+public/admin/
 
 # OS junk
 .DS_Store

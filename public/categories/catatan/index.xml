@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Broy — catatan</title><link>https://broroy.com/categories/catatan/</link><description>Artikel dengan category 'catatan' di Broy.</description><generator>Hugo</generator><language>id-ID</language><lastBuildDate>Sun, 13 Dec 2026 10:00:00 +0000</lastBuildDate><atom:link href="https://broroy.com/categories/catatan/index.xml" rel="self" type="application/rss+xml"/><item><title>Contoh Artikel dari TinaCMS</title><link>https://broroy.com/post/contoh-artikel/</link><pubDate>Sun, 13 Dec 2026 10:00:00 +0000</pubDate><guid isPermaLink="true">https://broroy.com/post/contoh-artikel/</guid><description>Contoh artikel yang dibuat melalui TinaCMS untuk menguji tampilan blog Broy.</description><content:encoded>&lt;p&gt;Ini contoh artikel yang dibuat melalui TinaCMS untuk menguji tampilan blog Broy.&lt;/p&gt;
+&lt;h2 id="kenapa-menulis-catatan"&gt;Kenapa menulis catatan&lt;/h2&gt;
+&lt;p&gt;Menulis catatan setelah belajar memaksa kita merapikan pemahaman. Prinsip blog ini sederhana: belajar dengan mencoba, lalu menuliskan apa yang berhasil dan apa yang gagal.&lt;/p&gt;
+&lt;h3 id="langkah-kecil-yang-bisa-dicoba"&gt;Langkah kecil yang bisa dicoba&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Tulis satu hal yang baru dipelajari hari ini.&lt;/li&gt;
+&lt;li&gt;Simpan contoh perintah atau kode yang benar-benar dipakai.&lt;/li&gt;
+&lt;li&gt;Tambahkan tag agar artikel mudah ditemukan kembali.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Perintah untuk mulai menulis artikel baru: hugo new content post/judul-artikel.md, lalu jalankan npm run dev untuk membuka editor di /admin/.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Learning by doing: hasil terbaik datang dari mencoba, bukan hanya membaca.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Tulisan ini bisa diedit atau dihapus dari panel admin setelah Anda selesai memeriksa tampilannya.&lt;/p&gt;</content:encoded></item></channel></rss>
