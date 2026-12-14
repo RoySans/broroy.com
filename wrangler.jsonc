@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "broroy-com",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    // The committed build output. Cloudflare runs `npx wrangler deploy` with the
+    // root directory set to /public, and Wrangler resolves this path relative to
+    // this file (the repo root), so it points at <repo>/public.
+    "directory": "public",
+    // Serve /404.html for unknown paths instead of the default error page.
+    "not_found_handling": "404-page"
+  }
+}

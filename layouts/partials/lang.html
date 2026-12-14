@@ -1,0 +1,4 @@
+{{- /* BCP 47 tag for <html lang> and structured data. Read from params so the
+       site builds on older Hugo versions too, where .Site.Language.Locale
+       does not exist yet. */ -}}
+{{- return (.Site.Params.htmlLang | default .Site.Language.Lang) -}}

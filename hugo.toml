@@ -11,6 +11,7 @@ theme = 'hulga'
   description = 'Blog pribadi Broy: catatan belajar, eksperimen kecil, dan hal-hal teknis seputar web, keamanan, dan teknologi.'
   keywords = 'Broy, blog pribadi, belajar, learning by doing, teknologi, web'
   subtitle = 'Broy | Learning by Doing'
+  htmlLang = 'id-ID'
   primaryColor = "#1d9bf0"
   primaryEverywhere = true
   themeCredit = 'Tema oleh <a href="https://github.com/wlh320/hugo-theme-hulga">wlh320</a> (Hulga, MIT).'

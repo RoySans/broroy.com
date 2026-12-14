@@ -1,5 +1,5 @@
 <head>
-  {{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+  {{- $lang := partial "lang.html" . -}}
   {{- if .Site.Params.darkToggle }}
   <script>const t=localStorage.getItem('bulma-theme'); if (t !== null) { document.documentElement.setAttribute('data-theme', t);} </script>
   {{- end }}

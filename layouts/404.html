@@ -2,7 +2,7 @@
 {{- .Store.Set "pageDescription" (i18n "404-info") -}}
 {{- .Store.Set "noindex" true -}}
 <!DOCTYPE html>
-{{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+{{- $lang := partial "lang.html" . -}}
 <html lang="{{ $lang }}">
 {{- partial "head.html" . -}}
 

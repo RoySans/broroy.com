@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+{{- $lang := partial "lang.html" . -}}
 <html lang="{{ $lang }}">
 {{- partial "head.html" . -}}
 
