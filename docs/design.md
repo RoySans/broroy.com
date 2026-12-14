@@ -52,13 +52,28 @@ descriptive meta tags. The search and 404 pages are `noindex`.
 ## Building
 
 - `npm run dev` — TinaCMS admin (http://localhost:1313/admin/), Hugo live
-  server, and the Pagefind watcher together.
-- `npm run build` — Hugo + Pagefind for publishing. `static/admin` is removed
-  from the output because a local Tina admin only works on the dev machine.
+  server, and the Pagefind watcher together, writing to `.devsite/`.
+- `npm run build` — Hugo + Pagefind into `public/` for publishing. `static/admin`
+  is removed from the output because a local Tina admin only works on the dev
+  machine.
 - `npm run build:tina` — same, but keeps a locally-built Tina admin bundle.
+- `public/` is not committed: Cloudflare rebuilds it from source on every push.
+
+## Deployment
+
+Cloudflare Workers static assets, built from source:
+
+- Root directory: repo root (where `wrangler.jsonc` lives).
+- Build command: `hugo --minify && npx --yes pagefind@1.6.0 --site public`
+- Deploy command: `npx wrangler deploy`
+
+Cloudflare's build image ships Hugo extended 0.147.7, so templates must avoid
+APIs newer than that. The html lang comes from `params.htmlLang` via
+`partials/lang.html` for this reason.
 
 ## Constraints
 
-- `themes/hulga` is a git submodule; all template changes live in
-  `broy.com/layouts/` and `broy.com/i18n/id.toml`.
-- Hugo 0.172.0; `locale = 'id-ID'`, `.Site.Language.Locale` for the html lang.
+- `themes/hulga` is vendored as plain files (not a submodule) so the site
+  builds from a single clone; all template changes live in `layouts/` and
+  `i18n/id.toml`.
+- Local Hugo 0.172.0; templates also build on 0.147.7.
