@@ -1,0 +1,101 @@
+{{- $ctx := . -}}
+<section class="section post-box-section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-10 is-offset-1">
+        <div class="columns">
+          <div class="column is-8">
+            <div class="post-lists">
+              {{- $pages := where (where .Site.Pages "Type" "post") "Kind" "page" }}
+              {{- $paginator := .Paginate $pages }}
+              {{- if eq (len $pages) 0 }}
+              <div class="box post-box empty-state">
+                <p class="has-text-centered">{{ i18n "no_posts" }}</p>
+              </div>
+              {{- end }}
+              {{ range $paginator.Pages }}
+              <div class="box post-box">
+                <div class="post-box-title">
+                  <a href="{{ .RelPermalink }}" class="title is-size-5">{{ .Title }}</a>
+                </div>
+                <div class="post-box-meta">
+                  {{- if not .Date.IsZero -}}
+                  <time datetime="{{ partial "datetime.html" .Date }}">{{ partial "date.html" .Date }}</time>
+                  {{- end }}
+                  {{- with (.GetTerms "categories") }} ・
+                  {{- range . }}
+                  <span class="post-tag post-box-category">
+                    <a href="{{ .RelPermalink }}">{{ .Data.Term }}</a>
+                  </span>
+                  {{- end }}
+                  {{- end }}
+                </div>
+                {{- with (.GetTerms "tags") }}
+                <div class="post-box-tags">
+                  {{- range . }}
+                  <span class="post-tag post-box-tag">
+                    <a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>
+                  </span>
+                  {{- end }}
+                </div>
+                {{- end }}
+              </div>
+              {{ end }}
+            </div>
+            <div class="pt-5">
+              {{ partial "paginator.html" . }}
+            </div>
+          </div>
+          <div class="column is-4 is-hidden-mobile">
+            {{- if .Site.Taxonomies.categories }}
+            <div class="card">
+              <header class="card-header is-primary">
+                <p class="card-header-title">
+                  {{ i18n "categories" }}
+                </p>
+              </header>
+              <div class="card-content">
+                <div class="content">
+                  {{ range .Site.Taxonomies.categories.ByCount }}
+                  <div class="container mb-2">
+                    <a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }}</a>
+                    <span class="tag is-pulled-right">
+                      {{ .Count }}
+                    </span>
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+            <br>
+            {{- end }}
+
+            {{- if .Site.Taxonomies.tags }}
+            <div class="card">
+              <header class="card-header">
+                <p class="card-header-title">
+                  {{ i18n "tags" }}
+                </p>
+              </header>
+              <div class="card-content">
+                <div class="field is-grouped is-grouped-multiline">
+                  {{ range .Site.Taxonomies.tags.ByCount }}
+                  <div class="control">
+                    <div class="tags has-addons">
+                      <a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }}</a>
+                      <span class="tag counter-tag">
+                        {{ .Count }}
+                      </span>
+                    </div>
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

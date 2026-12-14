@@ -1,0 +1,28 @@
+{{- .Store.Set "pageTitle" (printf "404 — %s | %s" (i18n "404-title") .Site.Title) -}}
+{{- .Store.Set "pageDescription" (i18n "404-info") -}}
+{{- .Store.Set "noindex" true -}}
+<!DOCTYPE html>
+{{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+<html lang="{{ $lang }}">
+{{- partial "head.html" . -}}
+
+<body data-pagefind-ignore="all">
+  <div id="main">
+    <section class="section">
+      <div class="container content">
+        <div class="message is-primary is-large">
+          <div class="message-header">
+            <p>404 — {{ i18n "404-title" }}</p>
+          </div>
+          <div class="message-body">
+            <p>{{ i18n "404-info" }}</p>
+            <p><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "404-home" }}</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  {{- partial "footer.html" . -}}
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+{{- /* Human-readable publication date in WIB (UTC+7), independent of the
+       server's process timezone. Expects a time.Time as context. */ -}}
+{{- $d := .UTC.Add (time.ParseDuration "7h") -}}
+{{- return ($d.Format "2006/01/02") -}}

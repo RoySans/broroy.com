@@ -1,0 +1,47 @@
+[categories]
+other = "Kategori"
+
+[tags]
+other = "Tag"
+
+[search]
+other = "Cari"
+
+[archives]
+other = "Arsip"
+
+[archives_count]
+other = "Ada {{ .Count }} artikel di blog ini"
+
+[no_posts]
+other = "Belum ada artikel. Nantikan tulisan pertama segera."
+
+[search_empty]
+other = "Pencarian aktif setelah artikel pertama dipublikasikan."
+
+[404-title]
+other = "Halaman tidak ditemukan"
+
+[404-info]
+other = "Halaman yang Anda cari tidak ada atau sudah dipindahkan."
+
+[404-home]
+other = "Kembali ke Beranda"
+
+[prev_page]
+other = "Sebelumnya"
+
+[next_page]
+other = "Berikutnya"
+
+[read_more]
+other = "Baca Selengkapnya"
+
+[light-mode]
+other = "Terang"
+
+[dark-mode]
+other = "Gelap"
+
+[system-mode]
+other = "Sistem"

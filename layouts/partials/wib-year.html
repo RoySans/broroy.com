@@ -1,0 +1,2 @@
+{{- /* Year of the publication date in WIB (UTC+7). */ -}}
+{{- return (.UTC.Add (time.ParseDuration "7h")).Format "2006" -}}

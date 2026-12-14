@@ -1,0 +1,28 @@
+{{ partial "post-header.html" . }}
+{{- $setToc := or .Params.toc (and .Site.Params.toc (ne .Params.toc false)) -}}
+{{- $headers := findRE "<h[1-3].*?>(.|\n])+?</h[1-3]>" .Content -}}
+{{- $hasToc := ge (len $headers) 1 -}}
+{{- $showToc := and $setToc $hasToc -}}
+{{- $indexable := and (not .Site.Params.noPagefind) (eq .Type "post") }}
+<section class="section">
+  <div class="container">
+    <div class="columns">
+      {{/* keep the text column centered with a one-column spacer */}}
+      <div class="column is-1 is-hidden-mobile"></div>
+      <div class="column is-8">
+        <article class="content" id="post-content" {{ if $indexable }}data-pagefind-body{{ end }}>
+          {{- .Content -}}
+        </article>
+      </div>
+      {{ if $showToc }}
+      <div class="column is-hidden-mobile">
+        <div class="sidebar" id="toc">
+          <div class="post post-toc" id="post-toc">
+            <!-- render by tocbot -->
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

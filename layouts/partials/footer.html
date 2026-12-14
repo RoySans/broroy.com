@@ -1,0 +1,11 @@
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p>Copyright © {{ now.Year }} {{ .Site.Title }}. All rights reserved.</p>
+    {{- with .Site.Params.themeCredit }}
+    <p class="footer-credit">{{ . | safeHTML }}</p>
+    {{- end }}
+  </div>
+</footer>
+{{ if .Site.Params.pwa }}
+{{ partial "pwa.html" . }}
+{{ end }}

@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{ partial "post-header.html" . }}
+<section class="section">
+  <div class="container content">
+    <div class="columns">
+      <div class="column is-8 is-offset-2">
+        <div class="post-archive">
+          {{- $posts := where (where .Site.Pages "Type" "post") "Kind" "page" }}
+          {{- if eq (len $posts) 0 }}
+          <div class="box container">
+            <p class="has-text-centered">{{ i18n "no_posts" }}</p>
+          </div>
+          {{- end }}
+          {{- /* Group by year as displayed in WIB; newest year first. */}}
+          {{- $byYear := dict }}
+          {{- $years := slice }}
+          {{- range $posts }}
+            {{- $year := partial "wib-year.html" .Date }}
+            {{- if not (in $years $year) }}{{ $years = $years | append $year }}{{ end }}
+            {{- $existing := index $byYear $year | default (slice) }}
+            {{- $byYear = merge $byYear (dict $year ($existing | append .)) }}
+          {{- end }}
+          {{- range sort $years "value" "desc" }}
+          {{- $pages := index $byYear . }}
+          <div class="box container">
+            <h3>{{ . }}
+            <span class="tag is-medium is-pulled-right">
+              {{ len $pages }}
+            </span>
+            </h3>
+            <ul class="listing">
+              {{ range sort $pages "Date" "desc" }}
+              <li>
+                <span class="date">{{ partial "date.html" .Date }}</span>
+                <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

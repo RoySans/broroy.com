@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{- partial "header.html" . -}}
+{{- if eq .Kind "term" -}}
+{{- partial "term-list.html" . -}}
+{{- else -}}
+{{- partial "taxonomy-list.html" . -}}
+{{- end -}}
+{{ end }}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+{{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+<html lang="{{ $lang }}">
+{{- partial "head.html" . -}}
+
+{{- $searchable := and (eq .Kind "page") (eq .Type "post") -}}
+<body{{ if not $searchable }} data-pagefind-ignore="all"{{ end }}>
+  <div id="main">
+    {{- block "main" . }}{{- end }}
+  </div>
+  {{ partial "footer.html" . }}
+  {{- partial "backtotop.html" . -}}
+  {{- partial "hulgajs.html" . -}}
+  {{- block "script" . }}{{- end }}
+</body>
+
+</html>

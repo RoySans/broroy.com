@@ -1,0 +1,114 @@
+<head>
+  {{- $lang := .Site.Language.Locale | default .Site.Language.Lang -}}
+  {{- if .Site.Params.darkToggle }}
+  <script>const t=localStorage.getItem('bulma-theme'); if (t !== null) { document.documentElement.setAttribute('data-theme', t);} </script>
+  {{- end }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  {{- /* Title, description, canonical */ -}}
+  {{- $siteTitle := .Site.Title -}}
+  {{- $tagline := .Site.Params.subtitle -}}
+  {{- $pageTitle := "" -}}
+  {{- if .IsHome -}}
+    {{- if and $tagline (in $tagline $siteTitle) -}}
+      {{- $pageTitle = $tagline -}}
+    {{- else -}}
+      {{- $pageTitle = printf "%s | %s" $siteTitle $tagline -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $pageTitle = printf "%s | %s" .Title $siteTitle -}}
+  {{- end -}}
+  {{- with .Store.Get "pageTitle" }}{{ $pageTitle = . }}{{ end -}}
+  {{- $description := .Store.Get "pageDescription" | default .Description | default .Summary | default .Site.Params.description -}}
+  {{- $description = $description | plainify | truncate 160 "…" -}}
+
+  <title>{{ $pageTitle }}</title>
+  <meta name="description" content="{{ $description }}">
+  {{- if .Keywords }}
+  <meta name="keywords" content="{{ delimit .Keywords ", " }}">
+  {{- else if .Site.Params.keywords }}
+  <meta name="keywords" content="{{ .Site.Params.keywords }}">
+  {{- end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{- if or (.Store.Get "noindex") (.Params.noindex) (eq .Type "search") (eq .Kind "404") }}
+  <meta name="robots" content="noindex, follow">
+  {{- else }}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  {{- end }}
+
+  {{- /* Open Graph */ -}}
+  <meta property="og:site_name" content="{{ $siteTitle }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="id_ID">
+  {{- if .IsHome }}
+  <meta property="og:type" content="website">
+  {{- else if and (eq .Kind "page") (eq .Type "post") }}
+  <meta property="og:type" content="article">
+  {{- else }}
+  <meta property="og:type" content="website">
+  {{- end }}
+  {{- if and (eq .Kind "page") (eq .Type "post") }}
+  {{- with .Date }}
+  <meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+  {{- with .Lastmod }}
+  <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+  {{- end }}
+
+  {{- with (partial "author.html" .) }}
+  <meta name="author" content="{{ . }}">
+  {{- end }}
+
+  <meta name="theme-color" content="{{ .Site.Params.primaryColor | default "#1d9bf0" }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ $siteTitle }}" href="{{ "index.xml" | absURL }}">
+
+  {{- /* Structured data */ -}}
+  {{- if .IsHome }}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" $siteTitle
+    "alternateName" $tagline
+    "url" .Site.Home.Permalink
+    "description" .Site.Params.description
+    "inLanguage" $lang
+  }}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+  {{- else if and (eq .Kind "page") (eq .Type "post") }}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $description
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" $lang
+    "author" (dict "@type" "Person" "name" (.Params.author | default .Site.Params.author))
+    "publisher" (dict "@type" "Person" "name" .Site.Params.author)
+    "isPartOf" (dict "@type" "Blog" "name" $siteTitle "url" .Site.Home.Permalink)
+  }}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+  {{- end }}
+
+  {{- $options := (dict "outputStyle" "compressed") }}
+  {{- $bulmaCss := resources.Get "css/bulma-no-dark-mode.min.css" }}
+  {{- if .Site.Params.darkMedia }}
+    {{- $bulmaCss = resources.Get "css/bulma.css" }}
+  {{- end }}
+  {{- $bulma := $bulmaCss | resources.Minify }}
+  <link rel="stylesheet" type="text/css" href="{{ $bulma.RelPermalink }}">
+  {{- $hulgaScss := resources.Get "css/hulga.scss" }}
+  {{- $hulga := $hulgaScss | resources.ExecuteAsTemplate "css/hulga.scss" . | css.Sass $options | resources.Minify }}
+  <link rel="stylesheet" type="text/css" href="{{ $hulga.RelPermalink }}">
+  {{- $broyScss := resources.Get "css/broy.scss" }}
+  {{- $broy := $broyScss | css.Sass $options | resources.Minify }}
+  <link rel="stylesheet" type="text/css" href="{{ $broy.RelPermalink }}">
+</head>

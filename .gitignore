@@ -1,0 +1,17 @@
+# Hugo build output
+public/
+resources/
+.hugo_build.lock
+
+# Local tooling: TinaCMS + Node scripts are not part of the published site
+tina/
+tools/
+node_modules/
+/package.json
+/package-lock.json
+static/admin/
+static/uploads/
+
+# OS junk
+.DS_Store
+Thumbs.db

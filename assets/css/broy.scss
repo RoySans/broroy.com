@@ -1,0 +1,104 @@
+/* Site styling on top of the Hulga theme. */
+
+/* ---------- hero ---------- */
+.hero-tagline {
+  letter-spacing: 0.01em;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+/* text brand always visible in the navbar */
+.nav-brand {
+  font-weight: 700;
+}
+
+/* keep headings at a regular semibold weight */
+.title {
+  font-weight: 600;
+}
+
+/* ---------- post feed ---------- */
+.post-box {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 1.25rem 0 0 1.25rem;
+}
+.post-box-title {
+  margin-right: 1.25rem;
+  width: 100%;
+}
+.post-box-tags {
+  margin-left: auto;
+}
+.post-box-tag {
+  color: var(--bulma-primary);
+  font-size: 0.9em;
+}
+/* The theme's own rule turns the meta row into a space-between flex row,
+   which pushes the category to the edge. Keep it inline instead. */
+.post-box-meta {
+  display: block;
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-right: 1.25rem;
+  /* full-width row so tags wrap onto their own right-aligned line */
+  flex: 0 0 100%;
+  width: 100%;
+}
+.post-box-meta:last-child {
+  padding-bottom: 1.25rem;
+}
+
+.post-tag {
+  margin-right: 0.5em;
+}
+.post-tag a {
+  color: currentColor;
+}
+.post-tag a:hover {
+  text-decoration: underline;
+}
+
+.post-meta {
+  opacity: 0.9;
+}
+
+.counter-tag {
+  border-left: 1px solid #fff;
+}
+
+/* ---------- single post ---------- */
+.post-title {
+  overflow-wrap: anywhere;
+}
+.sidebar {
+  height: 100%;
+}
+#toc {
+  padding-left: 2rem;
+}
+
+/* ---------- archives, RSS page, and other plain lists ---------- */
+.listing {
+  list-style: none;
+  margin-left: 0;
+}
+.listing li {
+  margin-bottom: 0.25rem;
+}
+.post-archive .date {
+  font-family: monospace;
+}
+
+/* ---------- footer credit ---------- */
+.footer-credit {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* ---------- empty state ---------- */
+.empty-state p {
+  padding: 1rem 0;
+  opacity: 0.8;
+}

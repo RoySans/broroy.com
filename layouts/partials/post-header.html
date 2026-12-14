@@ -1,0 +1,37 @@
+<section class="hero is-primary shadow-hero {{ if .Site.Params.heroBold }}is-bold{{ end }}">
+  <div class="hero-head">
+    {{ partial "nav.html" . }}
+  </div>
+  <div class="hero-body">
+    <header class="container has-text-centered">
+      <h1 class="title post-title is-spaced">
+        {{ .Title }}
+      </h1>
+      <h2 class="subtitle">
+        {{- $metaParts := slice }}
+        {{- if and (isset .Params "date") (not .Date.IsZero) }}
+          {{- $metaParts = $metaParts | append (printf `<time datetime="%s">%s</time>` (partial "datetime.html" .Date) (partial "date.html" .Date)) }}
+        {{- end }}
+        {{- with (.GetTerms "categories") }}
+          {{- range . }}
+            {{- $metaParts = $metaParts | append (printf `<span class="post-tag post-meta"><a href="%s">%s</a></span>` .RelPermalink .Data.Term) }}
+          {{- end }}
+        {{- end }}
+        {{- if eq .Type "archives" }}
+          {{- $count := len (where (where .Site.Pages "Type" "post") "Kind" "page") }}
+          {{- $metaParts = $metaParts | append (i18n "archives_count" (dict "Count" $count)) }}
+        {{- end }}
+        {{- delimit $metaParts " ・ " | safeHTML }}
+      </h2>
+      {{- with (.GetTerms "tags") }}
+      <div class="tagbox post-meta">
+        {{- range . }}
+        <span class="post-tag">
+          <a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>
+        </span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+  </div>
+</section>

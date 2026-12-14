@@ -1,0 +1,16 @@
+<section class="hero is-primary shadow-hero {{ if .Site.Params.heroBold }}is-bold{{ end }}">
+  <div class="hero-head">
+    {{ partial "nav.html" . }}
+  </div>
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h1 class="title is-sr-only">{{ .Site.Title }}</h1>
+      {{- if and (not .IsHome) (gt (len .Title) 0) }}
+      <h2 class="is-sr-only">{{ .Title }}</h2>
+      {{- end }}
+      {{- with .Site.Params.subtitle }}
+      <h2 class="subtitle hero-tagline">{{ . }}</h2>
+      {{- end }}
+    </div>
+  </div>
+</section>

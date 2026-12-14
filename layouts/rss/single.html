@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ partial "post-header.html" . }}
+<section class="section">
+  <div class="container content">
+    <div class="columns">
+      <div class="column is-8 is-offset-2">
+        <p>Setiap kategori dan tag punya feed sendiri. Tambahkan URL-nya ke pembaca RSS favorit Anda.</p>
+
+        <h2>Umum</h2>
+        <ul class="listing">
+          <li><a href="{{ "index.xml" | absURL }}">Semua artikel</a></li>
+        </ul>
+
+        {{- if .Site.Taxonomies.categories }}
+        <h2>{{ i18n "categories" }}</h2>
+        <ul class="listing">
+          {{- range .Site.Taxonomies.categories.ByCount }}
+          <li>
+            <a href="{{ .Page.RelPermalink }}index.xml">{{ .Page.Data.Term }} ({{ .Count }})</a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+
+        {{- if .Site.Taxonomies.tags }}
+        <h2>{{ i18n "tags" }}</h2>
+        <ul class="listing">
+          {{- range .Site.Taxonomies.tags.ByCount }}
+          <li>
+            <a href="{{ .Page.RelPermalink }}index.xml">{{ .Page.Data.Term }} ({{ .Count }})</a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
